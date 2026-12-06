@@ -46,14 +46,28 @@ function parse(body: string): Block[] {
   return blocks;
 }
 
-/** **gras** and [texte](/chemin-interne) — internal links only. */
+const DEDICATED_SITE = "https://cliniquepro-web.allianceconsultants.net/";
+
+/** **gras**, [texte](/chemin-interne), and [texte](lien du site dédié CliniquePro). */
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)\s]*\))/g).map((part, i) => {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|https:\/\/cliniquepro-web\.allianceconsultants\.net\/)[^)\s]*\))/g).map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={i} className="font-semibold text-ink">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+    const ext = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(part);
+    if (ext && ext[2].startsWith(DEDICATED_SITE)) {
+      return (
+        <a
+          key={i}
+          href={ext[2]}
+          className="font-semibold text-ink underline decoration-[var(--accent)] decoration-2 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-4"
+        >
+          {ext[1]}
+        </a>
       );
     }
     const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part);

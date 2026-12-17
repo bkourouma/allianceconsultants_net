@@ -92,14 +92,20 @@ describe("Content frontmatter validation", () => {
     }
   });
 
-  it("ia-entreprise training has local Abidjan targeting and valid contextual link", async () => {
+  it("ia-entreprise training targets Afrique francophone, keeps Abidjan and links to the quote form", async () => {
     const raw = await fs.readFile(path.join(ROOT, "trainings", "ia-entreprise.mdx"), "utf-8");
     const { data, content } = matter(raw);
     const parsed = TrainingSchema.parse(data);
-    expect(parsed.title).toContain("Abidjan");
-    expect(parsed.shortDescription).toContain("Abidjan");
+    expect(parsed.title).toBe("Formation IA en entreprise en Afrique francophone");
+    expect(parsed.seoTitle).toBe(
+      "Formation IA en entreprise en Afrique francophone | Alliance Consultants",
+    );
+    expect(parsed.shortDescription).toContain("Afrique francophone");
     expect(parsed.shortDescription.length).toBeLessThanOrEqual(160);
-    expect(content).toContain("[contactez-nous](/contact-demo)");
-    expect(content).toContain("(/services/automatisation-ia-processus-metiers)");
+    expect(parsed.faq?.length).toBeGreaterThanOrEqual(3);
+    expect(content).toContain("Abidjan");
+    expect(content).toContain("(/contact-demo?intent=training&block=training-section)");
+    expect(content).toContain("(https://envol-ia.allianceconsultants.net/formations)");
+    expect(content).not.toMatch(/IPCE|AGEF|PAGDRH|Bondoukou|SOGEB|AIGF|IPAM|\[À RENSEIGNER\]|\[tarif/);
   });
 });

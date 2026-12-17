@@ -1,15 +1,18 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { PillLink } from "@/components/about/PillLink";
 
 type Block =
   | { kind: "h2" | "h3"; text: string }
   | { kind: "p"; text: string }
+  | { kind: "table"; head: string[]; rows: string[][] }
   | { kind: "ul"; items: string[] };
 
 function parse(body: string): Block[] {
   const blocks: Block[] = [];
   let para: string[] = [];
   let list: string[] | null = null;
+  let tableOpen = false;
   const flushPara = () => {
     if (para.length) blocks.push({ kind: "p", text: para.join(" ") });
     para = [];
@@ -21,10 +24,25 @@ function parse(body: string): Block[] {
   for (const raw of body.trim().split(/\r?\n/)) {
     const line = raw.trim();
     if (!line) {
+      tableOpen = false;
       flushPara();
       flushList();
       continue;
     }
+    if (line.startsWith("|")) {
+      flushPara();
+      flushList();
+      const cells = line.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+      const last = blocks[blocks.length - 1];
+      if (cells.every((c) => /^:?-{3,}:?$/.test(c))) continue; // separator row
+      if (tableOpen && last && last.kind === "table") last.rows.push(cells);
+      else {
+        blocks.push({ kind: "table", head: cells, rows: [] });
+        tableOpen = true;
+      }
+      continue;
+    }
+    tableOpen = false;
     const h = line.match(/^(#{2,3})\s+(.+)$/);
     if (h) {
       flushPara();
@@ -47,43 +65,51 @@ function parse(body: string): Block[] {
 }
 
 const DEDICATED_SITE = "https://cliniquepro-web.allianceconsultants.net/";
+const ENVOL_SITE = "https://envol-ia.allianceconsultants.net/";
 
-/** **gras**, [texte](/chemin-interne), and [texte](lien du site dédié CliniquePro). */
+const LINK_CLASS =
+  "font-semibold text-ink underline decoration-[var(--accent)] decoration-2 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-4";
+
+/** **gras**, [texte](/chemin-interne), [texte](tel:+225…), [texte](site dédié CliniquePro ou Envol IA). */
 function inline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|https:\/\/cliniquepro-web\.allianceconsultants\.net\/)[^)\s]*\))/g).map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) {
-      return (
-        <strong key={i} className="font-semibold text-ink">
-          {part.slice(2, -2)}
-        </strong>
-      );
-    }
-    const ext = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(part);
-    if (ext && ext[2].startsWith(DEDICATED_SITE)) {
-      return (
-        <a
-          key={i}
-          href={ext[2]}
-          className="font-semibold text-ink underline decoration-[var(--accent)] decoration-2 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-4"
-        >
-          {ext[1]}
-        </a>
-      );
-    }
-    const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part);
-    if (link) {
-      return (
-        <Link
-          key={i}
-          href={link[2]}
-          className="font-semibold text-ink underline decoration-[var(--accent)] decoration-2 underline-offset-4 transition-[text-decoration-thickness] hover:decoration-4"
-        >
-          {link[1]}
-        </Link>
-      );
-    }
-    return part;
-  });
+  return text
+    .split(
+      /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|tel:\+?[0-9]+|https:\/\/(?:cliniquepro-web|envol-ia)\.allianceconsultants\.net\/)[^)\s]*\))/g,
+    )
+    .map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={i} className="font-semibold text-ink">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      const tel = /^\[([^\]]+)\]\((tel:\+?[0-9]+)\)$/.exec(part);
+      if (tel) {
+        return (
+          <a key={i} href={tel[2]} className={LINK_CLASS}>
+            {tel[1]}
+          </a>
+        );
+      }
+      const ext = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(part);
+      if (ext && (ext[2].startsWith(DEDICATED_SITE) || ext[2].startsWith(ENVOL_SITE))) {
+        return (
+          <a key={i} href={ext[2]} className={LINK_CLASS}>
+            {ext[1]}
+          </a>
+        );
+      }
+      const link = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(part);
+      if (link) {
+        return (
+          <Link key={i} href={link[2]} className={LINK_CLASS}>
+            {link[1]}
+          </Link>
+        );
+      }
+      return part;
+    });
 }
 
 /**
@@ -128,12 +154,61 @@ export function RichBody({ body }: { body: string }) {
                 ))}
               </ul>
             );
-          default:
+          case "table":
+            return (
+              <div key={i} className="overflow-x-auto">
+                <table className="t-body w-full border-collapse text-left text-ink-soft">
+                  <thead>
+                    <tr className="border-b-2 border-ink">
+                      {b.head.map((c, j) => (
+                        <th
+                          key={j}
+                          scope="col"
+                          className="px-3 py-2 font-display text-base font-bold uppercase tracking-[0.05em] text-ink"
+                        >
+                          {inline(c)}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((row, r) => (
+                      <tr key={r} className="border-b border-dashed border-ink/40 align-top">
+                        {row.map((c, j) =>
+                          j === 0 ? (
+                            <th key={j} scope="row" className="px-3 py-2.5 font-semibold text-ink">
+                              {inline(c)}
+                            </th>
+                          ) : (
+                            <td key={j} className="px-3 py-2.5">
+                              {inline(c)}
+                            </td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          default: {
+            // A paragraph that is only one internal link becomes a button.
+            const cta = /^\[([^\]]+)\]\((\/[^)\s]*)\)$/.exec(b.text);
+            if (cta) {
+              return (
+                <p key={i} className="pt-2">
+                  <PillLink href={cta[2]} size="lg">
+                    {cta[1]}
+                  </PillLink>
+                </p>
+              );
+            }
             return (
               <p key={i} className="t-body text-lg leading-relaxed text-ink-soft">
                 {inline(b.text)}
               </p>
             );
+          }
         }
       })}
     </div>

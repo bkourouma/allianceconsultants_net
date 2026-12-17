@@ -15,7 +15,8 @@ import {
   activeModalities,
 } from "@/components/formations/modalities";
 import { getAllTrainingSlugs, getTrainingBySlug } from "@/lib/content";
-import { buildMetadata, withBrandSuffix } from "@/lib/seo";
+import { buildFaqJsonLd, buildMetadata, withBrandSuffix } from "@/lib/seo";
+import { Accordion, type AccordionItem } from "@/components/services/Accordion";
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://allianceconsultants.net";
@@ -45,7 +46,7 @@ export async function generateMetadata({
   const url = `${SITE_URL}/formations/${slug}`;
   return {
     ...buildMetadata({
-      title: withBrandSuffix(training.title),
+      title: training.seoTitle ?? withBrandSuffix(training.title),
       description: training.shortDescription,
       siteUrl: url,
     }),
@@ -73,6 +74,31 @@ export default async function FormationDetailPage({ params }: RouteProps) {
 
   const modalities = activeModalities(training.modalities);
   const topics = extractTopics(training.shortDescription);
+  const faqJsonLd = training.faq ? buildFaqJsonLd(training.faq) : null;
+  const faqItems: AccordionItem[] = (training.faq ?? []).map((entry, i) => ({
+    id: `faq-${i}`,
+    title: entry.question,
+    content: <p className="t-body">{entry.answer}</p>,
+  }));
+  const [bodyBefore, bodyAfter] = stripTitleHeading(
+    training.body,
+    training.title,
+  ).split("{{FAQ}}");
+  // Pas de prix, d'avis ni de note : seulement ce que dit la page.
+  const courseJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: training.title,
+    description: training.shortDescription,
+    url: `${SITE_URL}/formations/${training.slug}`,
+    inLanguage: "fr",
+    provider: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}#organization`,
+      name: "Alliance Consultants",
+      url: SITE_URL,
+    },
+  };
 
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -102,6 +128,8 @@ export default async function FormationDetailPage({ params }: RouteProps) {
   return (
     <div className="line-academie">
       <JsonLd data={breadcrumb} />
+      <JsonLd data={courseJsonLd} />
+      {faqJsonLd && <JsonLd data={faqJsonLd} />}
 
       {/* Hero: the access pass */}
       <section className="pb-12 pt-4 md:pb-16">
@@ -149,7 +177,7 @@ export default async function FormationDetailPage({ params }: RouteProps) {
                 </ul>
               </div>
               <p className="t-field leading-snug">
-                Programme et tarifs sur demande
+                {training.priceNote ?? "Programme et tarifs sur demande"}
               </p>
             </div>
           </div>
@@ -160,9 +188,22 @@ export default async function FormationDetailPage({ params }: RouteProps) {
       <section className="pb-16 md:pb-24">
         <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div className="min-w-0">
-            <RichBody body={stripTitleHeading(training.body, training.title)} />
+            <RichBody body={bodyBefore} />
 
-            {topics.length > 1 && (
+            {faqItems.length > 0 && (
+              <section id="questions-frequentes" className="mt-10 scroll-mt-28 border-t-2 border-dashed border-ink pt-8">
+                <h2 className="t-h3 mb-5 text-ink">Questions fréquentes</h2>
+                <Accordion items={faqItems} />
+              </section>
+            )}
+
+            {bodyAfter && (
+              <div className="mt-10">
+                <RichBody body={bodyAfter} />
+              </div>
+            )}
+
+            {topics.length > 1 && !training.faq && (
               <section
                 aria-labelledby="themes-title"
                 className="mt-14"
@@ -189,8 +230,9 @@ export default async function FormationDetailPage({ params }: RouteProps) {
                   Programme et tarifs
                 </h2>
                 <p className="mt-2 text-ink-soft">
-                  Programme et tarifs sur demande : nous les adaptons à votre
-                  besoin et à la modalité choisie.
+                  {training.priceNote
+                    ? "Le programme et les tarifs sont détaillés sur cette page ; pour un devis adapté à votre besoin et à la modalité choisie, contactez-nous."
+                    : "Programme et tarifs sur demande : nous les adaptons à votre besoin et à la modalité choisie."}
                 </p>
               </div>
               <div className="border-t-2 border-dashed border-ink bg-[#f6f5fb] px-6 py-3 md:px-8">

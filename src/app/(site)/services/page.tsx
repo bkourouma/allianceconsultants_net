@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { PillLink } from "@/components/about/PillLink";
 import { CTAButton } from "@/components/shared/CTAButton";
 import { Breadcrumb } from "@/components/services/Breadcrumb";
 import { ServiceFinder } from "@/components/services/ServiceFinder";
@@ -80,6 +81,24 @@ export default async function ServicesIndexPage() {
               }))}
             />
           )}
+        </div>
+      </section>
+
+      <section aria-labelledby="services-formation-title" className="pb-16 md:pb-24">
+        <div className="wrap">
+          <article className="coupon grid gap-4 p-5 sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+            <div>
+              <p className="t-field text-carbon!">Formation</p>
+              <h2 id="services-formation-title" className="t-h3 mt-2 text-ink">
+                Formation IA en entreprise en Afrique francophone
+              </h2>
+              <p className="mt-2 max-w-[60ch] text-ink-soft">
+                Dirigeants, équipes métiers, santé et administration : cas
+                d&apos;usage, IA générative, automatisation et agents.
+              </p>
+            </div>
+            <PillLink href="/formations/ia-entreprise">Voir la formation</PillLink>
+          </article>
         </div>
       </section>
 

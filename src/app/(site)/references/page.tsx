@@ -111,6 +111,18 @@ export default async function ReferencesIndexPage({ searchParams }: PageProps) {
           {totalPages > 1 ? (
             <Pagination page={page} totalPages={totalPages} sector={sector} />
           ) : null}
+
+          <p className="t-body mt-12 text-lg text-ink-soft">
+            Nos formations IA réalisées en 2026 (CHU de Treichville, CED-CI) sont
+            détaillées dans la page{" "}
+            <Link
+              href="/formations/ia-entreprise"
+              className="font-semibold text-ink underline decoration-[var(--accent)] decoration-2 underline-offset-4 hover:decoration-4"
+            >
+              Formation IA en entreprise en Afrique francophone
+            </Link>
+            .
+          </p>
         </div>
       </section>
     </>

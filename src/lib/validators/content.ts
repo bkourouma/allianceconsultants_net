@@ -315,6 +315,12 @@ export const TrainingSchema = z.object({
   }),
   homepageOrder: z.number().int().min(0),
   showOnHomepage: z.boolean(),
+  /** Title de la page, tel quel (sinon `title` + suffixe de marque). */
+  seoTitle: z.string().min(10).max(90).optional(),
+  /** Mention tarifaire courte affichée dans l'en-tête et la colonne latérale. */
+  priceNote: z.string().min(5).max(120).optional(),
+  /** Questions fréquentes : section visible + JSON-LD FAQPage. */
+  faq: z.array(FaqEntrySchema).min(3).optional(),
 });
 
 export const ReferenceSchema = z.object({

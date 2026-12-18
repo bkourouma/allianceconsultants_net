@@ -207,6 +207,14 @@ export default async function AboutPage() {
                     {settings.brand.foundingYear}
                   </dd>
                 </div>
+                {settings.brand.alternateName ? (
+                  <div className="col-span-2 grid grid-cols-subgrid items-baseline gap-4 border-b border-dashed border-ink-mute/60 px-5 py-3.5">
+                    <dt className="t-field">Raison sociale</dt>
+                    <dd className="text-right font-display text-xl font-bold leading-tight text-ink">
+                      {settings.brand.alternateName}
+                    </dd>
+                  </div>
+                ) : null}
                 <div className="col-span-2 grid grid-cols-subgrid items-baseline gap-4 border-b border-dashed border-ink-mute/60 px-5 py-3.5">
                   <dt className="t-field">Siège</dt>
                   <dd className="text-right font-display text-xl font-bold leading-tight text-ink">

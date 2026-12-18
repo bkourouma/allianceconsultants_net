@@ -64,7 +64,7 @@ function parse(body: string): Block[] {
   return blocks;
 }
 
-const DEDICATED_SITE = "https://cliniquepro-web.allianceconsultants.net/";
+const DEDICATED_SITE = "https://cliniquepro.cloud/";
 const ENVOL_SITE = "https://envol-ia.allianceconsultants.net/";
 
 const LINK_CLASS =
@@ -74,7 +74,7 @@ const LINK_CLASS =
 function inline(text: string): ReactNode[] {
   return text
     .split(
-      /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|tel:\+?[0-9]+|https:\/\/(?:cliniquepro-web|envol-ia)\.allianceconsultants\.net\/)[^)\s]*\))/g,
+      /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|tel:\+?[0-9]+|https:\/\/(?:cliniquepro\.cloud|envol-ia\.allianceconsultants\.net)\/)[^)\s]*\))/g,
     )
     .map((part, i) => {
       if (part.startsWith("**") && part.endsWith("**")) {

@@ -209,8 +209,10 @@ export function buildServiceJsonLd({
  * Sociétés « produit » éditées par Alliance. Chaque site produit déclare déjà
  * Alliance comme `parentOrganization` ; cette liste donne la relation inverse
  * (`subOrganization`). Les `@id` sont ceux que les sites produits émettent
- * eux-mêmes dans leurs données structurées (vérifiés en ligne le 2026-12-18) :
- * ils doivent rester identiques, sinon un robot ne relie plus les deux côtés.
+ * eux-mêmes dans leurs données structurées : ils doivent rester identiques,
+ * sinon un robot ne relie plus les deux côtés. CliniquePro et EcoleDigitale
+ * ont quitté leur sous-domaine d'allianceconsultants.net pour un domaine propre
+ * (décembre 2026) ; leur `@id` suit l'adresse du site (`<adresse>/#organization`).
  */
 const PRODUCT_ORGANIZATIONS = [
   {
@@ -220,13 +222,13 @@ const PRODUCT_ORGANIZATIONS = [
   },
   {
     name: "CliniquePro",
-    id: "https://cliniquepro-web.allianceconsultants.net/#organization",
-    url: "https://cliniquepro-web.allianceconsultants.net",
+    id: "https://cliniquepro.cloud/#organization",
+    url: "https://cliniquepro.cloud",
   },
   {
     name: "EcoleDigitale",
-    id: "https://ecoledigitale.allianceconsultants.net/#organization",
-    url: "https://ecoledigitale.allianceconsultants.net",
+    id: "https://ecoledigitale.cloud/#organization",
+    url: "https://ecoledigitale.cloud",
   },
 ] as const;
 

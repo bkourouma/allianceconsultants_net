@@ -193,8 +193,8 @@ describe("buildOrganizationJsonLd", () => {
     expect(j.legalName).toBe("Alliance Computer Consultants");
     expect(j.subOrganization).toEqual([
       { "@type": "Organization", "@id": "https://immotopia.cloud/#organization", name: "ImmoTopia", url: "https://immotopia.cloud" },
-      { "@type": "Organization", "@id": "https://cliniquepro-web.allianceconsultants.net/#organization", name: "CliniquePro", url: "https://cliniquepro-web.allianceconsultants.net" },
-      { "@type": "Organization", "@id": "https://ecoledigitale.allianceconsultants.net/#organization", name: "EcoleDigitale", url: "https://ecoledigitale.allianceconsultants.net" },
+      { "@type": "Organization", "@id": "https://cliniquepro.cloud/#organization", name: "CliniquePro", url: "https://cliniquepro.cloud" },
+      { "@type": "Organization", "@id": "https://ecoledigitale.cloud/#organization", name: "EcoleDigitale", url: "https://ecoledigitale.cloud" },
     ]);
   });
 });

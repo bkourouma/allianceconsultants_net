@@ -174,4 +174,27 @@ describe("buildOrganizationJsonLd", () => {
       addressCountry: "CI",
     });
   });
+
+  it("publie la raison sociale (legalName) égale à alternateName", () => {
+    const j = buildOrganizationJsonLd(
+      {
+        ...settings,
+        brand: { ...settings.brand, alternateName: "Alliance Computer Consultants" },
+      } as unknown as SiteSettings,
+      "https://allianceconsultants.net"
+    );
+    expect(j.legalName).toBe("Alliance Computer Consultants");
+    expect(j.alternateName).toBe(j.legalName);
+    expect(j.foundingDate).toBe("2003");
+  });
+
+  it("relie les trois sites produits par subOrganization, avec leurs @id", () => {
+    const j = buildOrganizationJsonLd(settings, "https://allianceconsultants.net");
+    expect(j.legalName).toBe("Alliance Computer Consultants");
+    expect(j.subOrganization).toEqual([
+      { "@type": "Organization", "@id": "https://immotopia.cloud/#organization", name: "ImmoTopia", url: "https://immotopia.cloud" },
+      { "@type": "Organization", "@id": "https://cliniquepro-web.allianceconsultants.net/#organization", name: "CliniquePro", url: "https://cliniquepro-web.allianceconsultants.net" },
+      { "@type": "Organization", "@id": "https://ecoledigitale.allianceconsultants.net/#organization", name: "EcoleDigitale", url: "https://ecoledigitale.allianceconsultants.net" },
+    ]);
+  });
 });

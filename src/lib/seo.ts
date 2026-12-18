@@ -205,10 +205,38 @@ export function buildServiceJsonLd({
   };
 }
 
+/**
+ * Sociétés « produit » éditées par Alliance. Chaque site produit déclare déjà
+ * Alliance comme `parentOrganization` ; cette liste donne la relation inverse
+ * (`subOrganization`). Les `@id` sont ceux que les sites produits émettent
+ * eux-mêmes dans leurs données structurées (vérifiés en ligne le 2026-12-18) :
+ * ils doivent rester identiques, sinon un robot ne relie plus les deux côtés.
+ */
+const PRODUCT_ORGANIZATIONS = [
+  {
+    name: "ImmoTopia",
+    id: "https://immotopia.cloud/#organization",
+    url: "https://immotopia.cloud",
+  },
+  {
+    name: "CliniquePro",
+    id: "https://cliniquepro-web.allianceconsultants.net/#organization",
+    url: "https://cliniquepro-web.allianceconsultants.net",
+  },
+  {
+    name: "EcoleDigitale",
+    id: "https://ecoledigitale.allianceconsultants.net/#organization",
+    url: "https://ecoledigitale.allianceconsultants.net",
+  },
+] as const;
+
 export function buildOrganizationJsonLd(
   settings: SiteSettings,
   siteUrl: string
 ): Record<string, unknown> {
+  // Raison sociale : même valeur que `alternateName`, lue une seule fois.
+  const legalName =
+    settings.brand.alternateName ?? "Alliance Computer Consultants";
   const sameAs = [
     settings.social.linkedin,
     settings.social.facebook,
@@ -221,7 +249,8 @@ export function buildOrganizationJsonLd(
     "@type": "Organization",
     "@id": `${rootUrl(siteUrl)}#organization`,
     name: settings.brand.name,
-    alternateName: settings.brand.alternateName ?? "Alliance Computer Consultants",
+    legalName,
+    alternateName: legalName,
     url: rootUrl(siteUrl),
     logo: new URL(settings.brand.logoUrl, siteUrl).toString(),
     description: settings.brand.tagline,
@@ -241,6 +270,12 @@ export function buildOrganizationJsonLd(
       availableLanguage: ["French"],
     })),
     ...(sameAs.length > 0 ? { sameAs } : {}),
+    subOrganization: PRODUCT_ORGANIZATIONS.map((o) => ({
+      "@type": "Organization",
+      "@id": o.id,
+      name: o.name,
+      url: o.url,
+    })),
   };
 }
 

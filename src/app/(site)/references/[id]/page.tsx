@@ -42,7 +42,7 @@ export async function generateMetadata({
   }
 
   const url = `${SITE_URL}${referencePath(ref)}`;
-  const title = `${ref.companyName} : ${ref.projectTitle} — référence Alliance Consultants`;
+  const title = `${ref.companyName} : ${ref.projectTitle} — référence`;
   const description = oneLine(
     [ref.sector ? `Secteur : ${ref.sector}.` : null, ref.problem, ref.solution]
       .filter(Boolean)
@@ -156,6 +156,8 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={ref.logoUrl}
+                      width={160}
+                      height={64}
                       alt={`Logo ${ref.companyName}`}
                       className="max-h-10 max-w-full object-contain"
                     />

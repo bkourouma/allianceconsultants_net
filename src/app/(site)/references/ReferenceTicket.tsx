@@ -70,6 +70,8 @@ export function ReferenceTicket({ reference }: { reference: TicketReference }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={reference.logoUrl}
+                width={160}
+                height={64}
                 alt={`Logo ${reference.companyName}`}
                 loading="lazy"
                 className="max-h-8 max-w-full object-contain"

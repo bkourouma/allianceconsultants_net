@@ -14,6 +14,16 @@ export function withBrandSuffix(title: string): string {
   return full.length <= TITLE_MAX ? full : title;
 }
 
+/** Raccourcit un title à 60 caractères, à la limite d'un mot, avec « … ». */
+export function fitTitle(input: string, max: number = TITLE_MAX): string {
+  const clean = input.replace(/\s+/g, " ").trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  const base = lastSpace > max * 0.6 ? cut.slice(0, lastSpace) : cut;
+  return base.replace(/[\s,;:.\-–—]+$/, "") + "…";
+}
+
 const META_DESCRIPTION_MAX = 160;
 
 function fitMetaDescription(input: string): string {
@@ -26,7 +36,7 @@ function fitMetaDescription(input: string): string {
 }
 
 export function buildMetadata({
-  title,
+  title: rawTitle,
   description: rawDescription,
   ogImage,
   siteUrl,
@@ -36,6 +46,7 @@ export function buildMetadata({
   ogImage?: string;
   siteUrl: string;
 }): Metadata {
+  const title = fitTitle(rawTitle);
   const description = fitMetaDescription(rawDescription);
   const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
   const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
@@ -273,6 +284,10 @@ export function buildProductJsonLd(
       "@type": "Organization",
       name: "Alliance Consultants",
     },
+    areaServed: [
+      { "@type": "Place", name: "Côte d'Ivoire" },
+      { "@type": "Place", name: "Afrique francophone" },
+    ],
     url,
     ...(image ? { image } : {}),
   };
@@ -383,7 +398,7 @@ export function buildArticleJsonLd({
     headline: title,
     description,
     inLanguage: "fr-FR",
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url, name: title },
     url,
     image: [image ?? organizationLogo],
     datePublished: publishedAt.toISOString(),
@@ -516,8 +531,13 @@ export function buildCaseStudyJsonLd({
     "@type": "Article",
     headline: `${companyName} — ${projectTitle}`,
     description,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+      name: `${companyName} — ${projectTitle}`,
+    },
     url,
+    image: [organizationLogo],
     datePublished: extractIsoDate(year, updatedAt),
     dateModified: updatedAt.toISOString(),
     about: {

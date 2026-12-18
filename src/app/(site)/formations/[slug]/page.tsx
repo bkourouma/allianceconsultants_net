@@ -90,6 +90,7 @@ export default async function FormationDetailPage({ params }: RouteProps) {
     "@type": "Course",
     name: training.title,
     description: training.shortDescription,
+    courseCode: training.slug,
     url: `${SITE_URL}/formations/${training.slug}`,
     inLanguage: "fr",
     provider: {

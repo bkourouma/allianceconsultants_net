@@ -70,6 +70,8 @@ export function ReferencesSection({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={ref.logoUrl}
+                    width={160}
+                    height={64}
                     alt={ref.clientName}
                     loading="lazy"
                     className="h-10 w-auto max-w-full object-contain opacity-80 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"

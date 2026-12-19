@@ -11,7 +11,12 @@ export function referencePath(ref: {
   companyName: string;
   projectTitle: string;
 }): string {
-  const readable = slugify(`${ref.companyName} ${ref.projectTitle}`);
+  // URL ≤ 115 caractères : « /references/ » (12) + partie lisible + « - » + id (25).
+  const full = slugify(`${ref.companyName} ${ref.projectTitle}`);
+  const cut = full.slice(0, 70);
+  const lastDash = cut.lastIndexOf("-");
+  const readable =
+    full.length > 70 && lastDash > 30 ? cut.slice(0, lastDash) : cut;
   return `/references/${readable ? `${readable}-` : ""}${ref.id}`;
 }
 

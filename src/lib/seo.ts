@@ -312,6 +312,10 @@ export function buildProductJsonLd(
     },
     url,
     ...(image ? { image } : {}),
+    areaServed: [
+      { "@type": "Place", name: "Côte d'Ivoire" },
+      { "@type": "Place", name: "Afrique francophone" },
+    ],
   };
 }
 
@@ -420,7 +424,7 @@ export function buildArticleJsonLd({
     headline: title,
     description,
     inLanguage: "fr-FR",
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url, name: title },
     url,
     image: [image ?? organizationLogo],
     datePublished: publishedAt.toISOString(),
@@ -553,8 +557,13 @@ export function buildCaseStudyJsonLd({
     "@type": "Article",
     headline: `${companyName} — ${projectTitle}`,
     description,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+      name: `${companyName} — ${projectTitle}`,
+    },
     url,
+    image: [organizationLogo],
     datePublished: extractIsoDate(year, updatedAt),
     dateModified: updatedAt.toISOString(),
     about: {

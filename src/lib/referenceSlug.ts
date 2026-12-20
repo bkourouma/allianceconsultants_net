@@ -3,10 +3,6 @@ import { slugify } from "@/lib/slug";
 const ID_AT_END = /(?:^|-)(c[a-z0-9]{24})$/;
 
 /**
- * Chemin public d'une référence : `/references/<client>-<projet>-<id>`.
- * L'identifiant reste en suffixe pour retrouver la fiche sans changer la base.
- */
-/**
  * Longueur maximale de la partie lisible du segment (sans l'identifiant), pour
  * rester sous ~115 caractères par URL (audit « URL trop longues »). L'identifiant
  * de 25 caractères reste intact en suffixe, donc les anciennes adresses restent
@@ -22,6 +18,10 @@ export function truncateSlug(slug: string, max: number = READABLE_MAX): string {
   return (lastDash > 0 ? cut.slice(0, lastDash) : cut).replace(/-+$/, "");
 }
 
+/**
+ * Chemin public d'une référence : `/references/<client>-<projet>-<id>`.
+ * L'identifiant reste en suffixe pour retrouver la fiche sans changer la base.
+ */
 export function referencePath(ref: {
   id: string;
   companyName: string;

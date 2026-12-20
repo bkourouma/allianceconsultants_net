@@ -40,6 +40,27 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
           },
+          // CSP en mode rapport seulement : aucun blocage, les violations sont
+          // seulement signalées par le navigateur. Politique large (scripts
+          // inline de Next.js et scripts analytics tiers autorisés) pour ne rien
+          // casser ; à resserrer après lecture des rapports.
+          {
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https:",
+              "style-src 'self' 'unsafe-inline' https:",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data: https:",
+              "connect-src 'self' https:",
+              "frame-src https:",
+              "media-src 'self' data: blob: https:",
+              "object-src 'none'",
+              "base-uri 'self'",
+              "form-action 'self' https:",
+              "frame-ancestors 'none'",
+            ].join("; "),
+          },
         ],
       },
     ];

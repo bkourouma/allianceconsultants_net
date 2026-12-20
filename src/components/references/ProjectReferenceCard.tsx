@@ -41,6 +41,8 @@ export function ProjectReferenceCard({ reference }: ProjectReferenceCardProps) {
           <span className="grid h-10 place-items-center">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
+              width={120}
+              height={32}
               src={reference.logoUrl}
               alt={`Logo ${reference.companyName}`}
               loading="lazy"

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { listPublishedPostsForSitemap } from "@/lib/blog";
+import { BLOG_PAGE_SIZE, listPublishedPostsForSitemap } from "@/lib/blog";
 import { referencePath } from "@/lib/referenceSlug";
 import { listPublishedProjectReferencesForSitemap } from "@/lib/projectReferences";
 import {
@@ -101,8 +101,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
+  // Pages 2 et suivantes de l'index du blog : chacune se référence elle-même
+  // (cf. blog/page.tsx), elles doivent donc figurer dans le sitemap.
+  const blogPageCount = Math.ceil(posts.length / BLOG_PAGE_SIZE);
+  const blogPageEntries: Entry[] = Array.from(
+    { length: Math.max(0, blogPageCount - 1) },
+    (_, index) => ({
+      url: `${BASE_URL}/blog?page=${index + 2}`,
+      ...(blogLastModified ? { lastModified: blogLastModified } : {}),
+      changeFrequency: "weekly" as const,
+      priority: 0.4,
+    }),
+  );
+
   return [
     ...staticEntries,
+    ...blogPageEntries,
     ...mdxEntries("/solutions", solutionSlugs, 0.8),
     ...mdxEntries("/services", serviceSlugs, 0.8),
     ...mdxEntries("/formations", trainingSlugs, 0.7),

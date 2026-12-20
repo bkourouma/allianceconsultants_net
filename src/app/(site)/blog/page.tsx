@@ -31,7 +31,7 @@ export async function generateMetadata({
     ...buildMetadata({
       title:
         page > 1
-          ? `Blog Alliance Consultants — IA, automatisation, SaaS (page ${page})`
+          ? `Blog Alliance Consultants — page ${page}`
           : "Blog Alliance Consultants — IA, automatisation, SaaS",
       description:
         page > 1

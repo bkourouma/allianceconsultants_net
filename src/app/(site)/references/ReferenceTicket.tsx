@@ -69,6 +69,8 @@ export function ReferenceTicket({ reference }: { reference: TicketReference }) {
             <span className="grid h-11 max-w-[7rem] place-items-center rounded-[3px] border border-ink-mute/60 bg-white px-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                width={120}
+                height={32}
                 src={reference.logoUrl}
                 alt={`Logo ${reference.companyName}`}
                 loading="lazy"

@@ -14,6 +14,22 @@ export function withBrandSuffix(title: string): string {
   return full.length <= TITLE_MAX ? full : title;
 }
 
+/**
+ * Titre d'une fiche référence, sous 60 caractères (audit « Titres trop longs ») :
+ * on garde le suffixe de marque si possible, sinon le titre seul, coupé sur un mot.
+ */
+export function referenceTitle(companyName: string, projectTitle: string): string {
+  const base = `${companyName} : ${projectTitle}`;
+  const withSuffix = `${base}${REFERENCE_SUFFIX}`;
+  if (withSuffix.length <= TITLE_MAX) return withSuffix;
+  if (base.length <= TITLE_MAX) return base;
+  const cut = base.slice(0, TITLE_MAX - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > TITLE_MAX * 0.5 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:.\-–—]+$/, "") + "…";
+}
+
+const REFERENCE_SUFFIX = " — référence Alliance Consultants";
+
 const META_DESCRIPTION_MAX = 160;
 
 function fitMetaDescription(input: string): string {

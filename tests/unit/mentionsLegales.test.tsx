@@ -23,7 +23,7 @@ describe("page /mentions-legales", () => {
     expect(html).toContain("ALLIANCE COMPUTER CONSULTANTS");
     expect(html).toContain("société à responsabilité limitée (SARL)");
     expect(html).toContain("3 000 000 FCFA");
-    expect(html).toContain("Abidjan Cocody, II Plateaux Sideci Zoo, 18 BP 318");
+    expect(html).toContain("23 BP 880 Abidjan 23, Côte d'Ivoire");
     expect(html).toContain("Associé-Gérant");
     expect(html).not.toContain("tel:");
     expect(html).not.toContain("Téléphone");

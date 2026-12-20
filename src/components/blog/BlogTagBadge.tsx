@@ -21,13 +21,13 @@ export function BlogTagBadge({
 }) {
   const line = tagLine(tag.slug);
   const classes = cn(
-        "relative inline-flex items-center gap-2 rounded-[3px] border-2 border-ink font-mono font-medium uppercase tracking-[0.08em] no-underline transition-[background-color,color] duration-200 ease-[var(--ease-out-expo)]",
-        size === "md"
-          ? "min-h-11 px-3.5 text-[0.75rem]"
-          : "min-h-8 px-2 text-[0.6875rem] before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']",
-        active ? "bg-ink text-white" : "bg-panel text-ink hover:bg-ink hover:text-white",
-        className,
-      );
+    "relative inline-flex items-center gap-2 rounded-[3px] border-2 border-ink font-mono font-medium uppercase tracking-[0.08em] no-underline transition-[background-color,color] duration-200 ease-[var(--ease-out-expo)]",
+    size === "md"
+      ? "min-h-11 px-3.5 text-[0.75rem]"
+      : "min-h-8 px-2 text-[0.6875rem] before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']",
+    active ? "bg-ink text-white" : "bg-panel text-ink hover:bg-ink hover:text-white",
+    className,
+  );
   const dot = (
     <span
       aria-hidden

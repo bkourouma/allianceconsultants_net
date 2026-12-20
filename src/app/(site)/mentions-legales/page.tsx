@@ -16,7 +16,7 @@ const LEGAL = {
   legalName: "ALLIANCE COMPUTER CONSULTANTS",
   form: "société à responsabilité limitée (SARL)",
   capital: "3 000 000 FCFA (trois millions de francs CFA)",
-  headOffice: "Abidjan Cocody, II Plateaux Sideci Zoo, 18 BP 318",
+  headOffice: "23 BP 880 Abidjan 23, Côte d'Ivoire",
   manager: "Monsieur Baba KOUROUMA, Associé-Gérant",
   rccm: "CI-ABJ-2014-B-20956",
   taxId: "1438224 S",

@@ -158,7 +158,12 @@ describe("buildOrganizationJsonLd", () => {
     contact: {
       email: "info@example.net",
       phones: ["+225 01 02 03 04 05"],
-      address: { street: "Abidjan, Côte d'Ivoire", city: "Abidjan", country: "CI" },
+      address: {
+        street: "23 BP 880 Abidjan 23",
+        postOfficeBox: "23 BP 880",
+        city: "Abidjan",
+        country: "CI",
+      },
     },
     social: { linkedin: "https://www.linkedin.com/company/x", facebook: null },
   } as unknown as SiteSettings;
@@ -170,6 +175,27 @@ describe("buildOrganizationJsonLd", () => {
     expect(j.telephone).toBe("+225 01 02 03 04 05");
     expect(j.address).toEqual({
       "@type": "PostalAddress",
+      streetAddress: "23 BP 880 Abidjan 23",
+      postOfficeBoxNumber: "23 BP 880",
+      addressLocality: "Abidjan",
+      addressCountry: "CI",
+    });
+  });
+
+  it("n'émet pas de postalCode et omet postOfficeBoxNumber sans boîte postale", () => {
+    const j = buildOrganizationJsonLd(
+      {
+        ...settings,
+        contact: {
+          ...settings.contact,
+          address: { street: "Cocody Riviera, Abidjan", city: "Abidjan", country: "CI" },
+        },
+      } as unknown as SiteSettings,
+      "https://allianceconsultants.net",
+    );
+    expect(j.address).toEqual({
+      "@type": "PostalAddress",
+      streetAddress: "Cocody Riviera, Abidjan",
       addressLocality: "Abidjan",
       addressCountry: "CI",
     });

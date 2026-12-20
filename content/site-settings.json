@@ -11,7 +11,8 @@
     "phones": ["+225 01 01 51 01 36", "+225 07 07 66 41 05"],
     "whatsapp": "+225 07 07 66 41 05",
     "address": {
-      "street": "Abidjan, Côte d'Ivoire",
+      "street": "23 BP 880 Abidjan 23",
+      "postOfficeBox": "23 BP 880",
       "city": "Abidjan",
       "country": "CI"
     }

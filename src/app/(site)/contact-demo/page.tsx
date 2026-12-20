@@ -204,6 +204,93 @@ export default async function ContactDemoPage({ searchParams }: PageProps) {
           </div>
         </div>
       </section>
+
+      <section className="border-t-2 border-ink bg-panel py-12 lg:py-20">
+        <div className="wrap">
+          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Pourquoi nous contacter ?
+              </h2>
+              <p className="mt-4 leading-relaxed text-ink-soft">
+                Basée à Abidjan (23 BP 880 Abidjan 23) depuis 2003, l&apos;équipe
+                d&apos;Alliance Consultants vous accompagne pour toute demande de
+                démonstration de nos{" "}
+                <Link
+                  href="/solutions"
+                  className="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+                >
+                  solutions SaaS métiers
+                </Link>
+                , de devis pour nos{" "}
+                <Link
+                  href="/formations"
+                  className="font-semibold text-ink underline decoration-ink/40 underline-offset-4 hover:decoration-ink"
+                >
+                  formations professionnelles
+                </Link>
+                , de cadrage d&apos;automatisation IA ou de diagnostic initial.
+              </p>
+
+              <h2 className="mt-10 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Ce qui se passe après votre demande
+              </h2>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 leading-relaxed text-ink-soft">
+                <li>
+                  <strong className="text-ink">Réponse sous 24 à 48 heures ouvrées</strong>{" "}
+                  (du lundi au vendredi, de 8 h à 18 h GMT).
+                </li>
+                <li>
+                  <strong className="text-ink">Qualification :</strong> un consultant
+                  examine votre contexte métier et votre objectif.
+                </li>
+                <li>
+                  <strong className="text-ink">Échange ou démonstration :</strong> nous
+                  planifions un rendez-vous en présentiel à Abidjan ou à distance
+                  selon votre besoin.
+                </li>
+              </ol>
+            </div>
+
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+                Questions fréquentes
+              </h2>
+              <dl className="mt-6 space-y-6">
+                <div>
+                  <dt className="font-display text-lg font-bold text-ink">
+                    La démonstration ou le diagnostic initial sont-ils payants ?
+                  </dt>
+                  <dd className="mt-2 leading-relaxed text-ink-soft">
+                    Non. Le premier échange de qualification et le diagnostic initial
+                    sont sans engagement.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-display text-lg font-bold text-ink">
+                    Puis-je demander une démo à distance hors d&apos;Abidjan ?
+                  </dt>
+                  <dd className="mt-2 leading-relaxed text-ink-soft">
+                    Oui. Nos démonstrations et séances de cadrage sont organisées en
+                    présentiel à Abidjan ou en visioconférence en Afrique
+                    francophone.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-display text-lg font-bold text-ink">
+                    Quelles informations préciser dans le formulaire ?
+                  </dt>
+                  <dd className="mt-2 leading-relaxed text-ink-soft">
+                    Indiquez votre secteur d&apos;activité, la solution ou le service
+                    concerné et votre besoin principal afin que nous préparions un
+                    échange adapté.
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

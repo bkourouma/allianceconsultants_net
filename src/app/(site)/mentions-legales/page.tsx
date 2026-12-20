@@ -173,6 +173,45 @@ export default async function MentionsLegalesPage() {
                 .
               </p>
             </article>
+
+            <article aria-labelledby="responsabilite">
+              <h2 id="responsabilite" className={H2}>
+                Responsabilité et liens hypertextes
+              </h2>
+              <p className={P}>
+                {brand.name} s&apos;efforce d&apos;assurer l&apos;exactitude et
+                la mise à jour des informations publiées sur le site, sans
+                pouvoir garantir l&apos;absence d&apos;erreurs ou
+                d&apos;omissions. Les liens hypertextes vers des sites tiers
+                n&apos;engagent pas la responsabilité de {brand.name}, qui
+                n&apos;exerce aucun contrôle sur leur contenu.
+              </p>
+            </article>
+
+            <article aria-labelledby="cookies">
+              <h2 id="cookies" className={H2}>
+                Cookies et traceurs
+              </h2>
+              <p className={P}>
+                Les modalités d&apos;utilisation des cookies et traceurs
+                éventuellement déposés lors de la navigation sont précisées dans
+                notre{" "}
+                <Link href="/privacy" className={A}>
+                  politique de confidentialité
+                </Link>
+                .
+              </p>
+            </article>
+
+            <article aria-labelledby="droit-applicable">
+              <h2 id="droit-applicable" className={H2}>
+                Droit applicable
+              </h2>
+              <p className={P}>
+                Les présentes mentions légales sont régies par le droit
+                ivoirien.
+              </p>
+            </article>
           </div>
         </div>
       </section>

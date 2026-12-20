@@ -28,6 +28,7 @@ export const SiteSettingsSchema = z.object({
       street: z.string().min(2),
       city: z.string().min(2),
       country: z.string().length(2),
+      postOfficeBox: z.string().min(2).nullable().optional(),
     }),
   }),
   social: z.object({

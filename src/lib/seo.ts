@@ -110,15 +110,17 @@ function rootUrl(siteUrl: string): string {
 
 /**
  * Adresse postale à partir des seules données du dépôt (site-settings.json).
- * `street` ne contient aujourd'hui que « Abidjan, Côte d'Ivoire » : tant que
- * ce n'est pas une vraie rue, on ne le publie pas comme `streetAddress`.
+ * `street` est l'adresse réelle (boîte postale incluse) et part telle quelle
+ * dans `streetAddress` ; la boîte postale, si elle est renseignée, va dans
+ * `postOfficeBoxNumber`. Aucun code postal n'est inventé : `postalCode` n'est
+ * jamais émis tant qu'il n'est pas saisi dans les données.
  */
 function buildPostalAddress(settings: SiteSettings): Record<string, unknown> {
-  const { street, city, country } = settings.contact.address;
-  const streetRepeatsCity = street.toLowerCase().includes(city.toLowerCase());
+  const { street, city, country, postOfficeBox } = settings.contact.address;
   return {
     "@type": "PostalAddress",
-    ...(streetRepeatsCity ? {} : { streetAddress: street }),
+    streetAddress: street,
+    ...(postOfficeBox ? { postOfficeBoxNumber: postOfficeBox } : {}),
     addressLocality: city,
     addressCountry: country,
   };

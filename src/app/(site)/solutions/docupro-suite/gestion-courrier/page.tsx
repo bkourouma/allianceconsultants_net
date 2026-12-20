@@ -15,7 +15,7 @@ const PAGE_URL = `${SITE_URL}/solutions/docupro-suite/gestion-courrier`;
 export const metadata: Metadata = {
   ...buildMetadata({
     title:
-      "Gestion électronique du courrier : logiciel pour administrations et entreprises",
+      "Gestion électronique du courrier : logiciel administratif",
     description:
       "Logiciel de gestion du courrier administratif : enregistrement, imputation, suivi des accusés de réception et traçabilité avec le module Docu-Courriers de DocuPro Suite.",
     ogImage: "/images/solutions/docupro-suite.svg",

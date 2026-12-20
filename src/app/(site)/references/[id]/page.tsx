@@ -15,6 +15,7 @@ import {
   buildCaseStudyJsonLd,
   buildMetadata,
   buildReferencesBreadcrumbJsonLd,
+  referenceTitle,
 } from "@/lib/seo";
 import { ReferenceTicket } from "../ReferenceTicket";
 
@@ -42,7 +43,7 @@ export async function generateMetadata({
   }
 
   const url = `${SITE_URL}${referencePath(ref)}`;
-  const title = `${ref.companyName} : ${ref.projectTitle} — référence Alliance Consultants`;
+  const title = referenceTitle(ref.companyName, ref.projectTitle);
   const description = oneLine(
     [ref.sector ? `Secteur : ${ref.sector}.` : null, ref.problem, ref.solution]
       .filter(Boolean)
@@ -155,6 +156,8 @@ export default async function ReferenceDetailPage({ params }: PageProps) {
                   <span className="grid h-14 max-w-[10rem] place-items-center rounded-[3px] border border-ink-mute/60 bg-white px-3">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
+                      width={160}
+                      height={40}
                       src={ref.logoUrl}
                       alt={`Logo ${ref.companyName}`}
                       className="max-h-10 max-w-full object-contain"

@@ -98,7 +98,7 @@ describe("Content frontmatter validation", () => {
     const parsed = TrainingSchema.parse(data);
     expect(parsed.title).toBe("Formation IA en entreprise en Afrique francophone");
     expect(parsed.seoTitle).toBe(
-      "Formation IA en entreprise en Afrique francophone | Alliance Consultants",
+      "Formation IA en entreprise en Afrique | Alliance Consultants",
     );
     expect(parsed.shortDescription).toContain("Afrique francophone");
     expect(parsed.shortDescription.length).toBeLessThanOrEqual(160);

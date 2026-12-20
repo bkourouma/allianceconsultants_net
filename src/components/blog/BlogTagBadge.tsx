@@ -22,6 +22,8 @@ export function BlogTagBadge({
   return (
     <Link
       href={`/blog/tags/${encodeURIComponent(tag.slug)}`}
+      /* Pages de tag en noindex : lien utile à l'internaute, sans popularité transmise. */
+      rel="nofollow"
       aria-current={active ? "page" : undefined}
       className={cn(
         "relative inline-flex items-center gap-2 rounded-[3px] border-2 border-ink font-mono font-medium uppercase tracking-[0.08em] no-underline transition-[background-color,color] duration-200 ease-[var(--ease-out-expo)]",

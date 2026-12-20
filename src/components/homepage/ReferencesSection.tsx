@@ -69,6 +69,8 @@ export function ReferencesSection({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
+                    width={160}
+                    height={40}
                     src={ref.logoUrl}
                     alt={ref.clientName}
                     loading="lazy"

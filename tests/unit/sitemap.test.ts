@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const blog = vi.hoisted(() => ({
   listPublishedPostsForSitemap: vi.fn(),
   listAllPublishedTags: vi.fn(),
+  BLOG_PAGE_SIZE: 12,
 }));
 const refs = vi.hoisted(() => ({
   listPublishedProjectReferencesForSitemap: vi.fn(),

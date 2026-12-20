@@ -163,7 +163,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "docupro-suite-retour-experience-administration",
-    title: "DocuPro Suite : retour d'expérience d'une administration sur la dématérialisation",
+    title: "DocuPro Suite : retour d'expérience d'une administration",
     excerpt:
       "Comment une administration africaine a réduit ses délais de traitement courriers de 70 % avec DocuPro Suite : périmètre, équipes, et leçons apprises.",
     bodyHtml: html({
@@ -313,7 +313,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "medicpro-confidentialite-conformite-dossier-patient",
-    title: "Dossier patient informatisé : confidentialité et conformité avec CliniquePro",
+    title: "Dossier patient informatisé : confidentialité et conformité",
     excerpt:
       "Droits d'accès par rôle, traçabilité des actions sensibles et questions à poser à l'éditeur : comment sécuriser le dossier patient informatisé d'un cabinet ou d'une clinique.",
     bodyHtml: html({
@@ -384,7 +384,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "cliniquepro-facturation-pilotage-multi-services",
-    title: "CliniquePro : facturation, prise en charge assurance et pilotage d'une clinique",
+    title: "CliniquePro : facturation, assurance et pilotage d'une clinique",
     excerpt:
       "Comment CliniquePro relie consultations, examens, caisse et assurances pour une facturation fiable, avec le calcul de la part assurance et de la part patient, et un pilotage clair de l'activité.",
     bodyHtml: html({
@@ -694,7 +694,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "annonces-web-lancer-site-classifiees-rentable",
-    title: "Lancer un site d'annonces classifiées rentable en Afrique avec Annonces Web",
+    title: "Lancer un site d'annonces classifiées rentable avec Annonces Web",
     excerpt:
       "Modèle économique, modération, SEO et trafic : comment lancer une plateforme d'annonces classifiées rentable en Afrique avec Annonces Web.",
     bodyHtml: html({
@@ -731,7 +731,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "annonces-web-monetisation-moderation-seo",
-    title: "Annonces Web : monétisation, modération et SEO pour vos plateformes verticales",
+    title: "Annonces Web : monétisation, modération et SEO",
     excerpt:
       "Monétisation par boost et abonnements, modération en plusieurs niveaux et SEO orienté longue traîne : les leviers techniques d'Annonces Web.",
     bodyHtml: html({
@@ -771,7 +771,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "ecole-digitale-relation-parents-ecole",
-    title: "École Digitale : pourquoi numériser la scolarité change la relation parents-école",
+    title: "École Digitale : la relation parents-école à l'ère numérique",
     excerpt:
       "Bulletins, paiements, absences, devoirs : École Digitale change la relation parents-école en donnant une vision quotidienne de la scolarité.",
     bodyHtml: html({
@@ -807,7 +807,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "ecole-digitale-modules-cles-bulletins-paiements",
-    title: "Bulletins, paiements et emplois du temps : les 4 modules clés d'École Digitale",
+    title: "Les 4 modules clés d'École Digitale : bulletins et paiements",
     excerpt:
       "Tour d'horizon des 4 modules clés d'École Digitale : scolarité, finances, communication et pédagogie pour piloter un établissement scolaire.",
     bodyHtml: html({
@@ -851,7 +851,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "developpement-specifique-vs-saas-standard",
-    title: "Développement spécifique vs SaaS standard : quand choisir le sur-mesure ?",
+    title: "Développement spécifique ou SaaS : quand choisir le sur-mesure ?",
     excerpt:
       "Logiciel standard, paramétrage ou développement spécifique ? Cinq critères, un tableau de décision SaaS / sur mesure / hybride, le délai à prévoir et la conduite du changement.",
     bodyHtml: `<p>Faut-il acheter un SaaS du marché ou faire développer un logiciel sur mesure ? La question revient dans presque tous nos diagnostics, et elle est souvent mal posée : on compare un prix d'abonnement à un prix de projet, alors que la vraie différence se joue sur la nature du processus à outiller, sur les intégrations nécessaires et sur la capacité de l'organisation à adopter l'outil. Il n'y a pas de réponse universelle. Voici une grille de lecture concrète, pensée pour les PME et les administrations d'Afrique francophone.</p>
@@ -949,7 +949,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "developpement-specifique-methode-mvp-recette",
-    title: "Cahier des charges, MVP, recette : notre méthode de développement spécifique",
+    title: "Cahier des charges, MVP, recette : notre méthode sur mesure",
     excerpt:
       "De la spécification au déploiement : cadrage en 4 à 6 semaines, MVP en 8 à 12 semaines, recette utilisateur structurée et mise en production progressive.",
     bodyHtml: `<p>Un projet de développement spécifique réussit rarement sur un cahier des charges écrit à plat, puis livré douze mois plus tard : entre-temps, les besoins ont bougé et les utilisateurs découvrent l'outil le jour de la livraison. Notre méthode privilégie l'itération courte, les démonstrations régulières et la mise en production progressive. Cet article détaille ses trois phases, ce que vous devez en attendre à chaque étape et ce que nous attendons de vous. Si vous hésitez encore entre un logiciel standard et du sur-mesure, commencez par <a href="/blog/developpement-specifique-vs-saas-standard">SaaS ou sur mesure : comment décider</a>.</p>
@@ -1054,7 +1054,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "automatisation-ia-7-processus-pme",
-    title: "Automatisation IA pour PME : 7 processus métiers à automatiser en priorité",
+    title: "Automatisation IA pour PME : 7 processus à automatiser en priorité",
     excerpt:
       "Sept processus à fort ROI à automatiser en priorité dans une PME grâce à l'IA et à n8n : pour chacun, le problème, ce que fait l'automatisation et comment mesurer le résultat.",
     bodyHtml: [
@@ -1172,7 +1172,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "n8n-llms-api-architectures-automatisation-ia",
-    title: "n8n, LLMs et API : architectures-types pour automatiser vos processus avec l'IA",
+    title: "n8n, LLMs et API : architectures-types pour automatiser avec l'IA",
     excerpt:
       "Trois architectures-types pour automatiser vos processus avec n8n, des LLMs et vos API métier : extraction, génération et orchestration.",
     bodyHtml: html({
@@ -1213,7 +1213,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "amoa-pourquoi-confier-pilotage-projet-digital",
-    title: "AMOA : pourquoi confier le pilotage de votre projet digital à un consultant",
+    title: "AMOA : pourquoi confier le pilotage de votre projet digital",
     excerpt:
       "AMOA externalisée : trois bénéfices concrets pour les organisations africaines qui pilotent un projet digital sans équipe interne dédiée.",
     bodyHtml: html({
@@ -1369,7 +1369,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "dematerialisation-archives-par-ou-commencer",
-    title: "Dématérialisation des archives : par où commencer dans une organisation africaine",
+    title: "Dématérialisation des archives : par où commencer ?",
     excerpt:
       "Diagnostic, périmètre pilote, plan de classement, indexation, conduite du changement : la méthode pour démarrer un projet de dématérialisation.",
     bodyHtml: html({
@@ -1409,7 +1409,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "dematerialisation-fondamentaux-plan-classement",
-    title: "Plan de classement, indexation, conservation : les fondamentaux d'une dématérialisation",
+    title: "Plan de classement et indexation : les bases de la dématérialisation",
     excerpt:
       "Plan de classement, choix des métadonnées d'indexation et règles de conservation : trois piliers techniques d'une dématérialisation réussie.",
     bodyHtml: html({
@@ -1449,7 +1449,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "scanner-professionnel-comment-choisir",
-    title: "Scanner professionnel : comment choisir le bon modèle selon vos volumes",
+    title: "Scanner professionnel : comment choisir le bon modèle",
     excerpt:
       "Bureau, départemental ou production : tableau comparatif, 6 critères de choix, scanner à défilement ou à plat, OCR et intégration à une GED.",
     bodyHtml: `<p>Un scanner professionnel, parfois appelé numériseur professionnel, n'a rien à voir avec l'appareil multifonction posé dans un couloir. Le scan professionnel consiste à numériser chaque jour des centaines, voire des milliers de pages, en produisant des fichiers lisibles, bien orientés et exploitables par un logiciel. Le bon modèle dépend donc de vos volumes, de vos documents et de l'outil qui recevra les fichiers, bien plus que d'une marque ou d'une fiche technique.</p>
@@ -1547,7 +1547,7 @@ export const POSTS: SeedPost[] = [
   {
     slug: "scanners-production-integration-formation-support",
     title:
-      "Réussir un projet de numérisation avec des scanners de production : intégration, formation, organisation",
+      "Scanners de production : réussir son projet de numérisation",
     excerpt:
       "Le matériel ne fait pas le projet : organisation de l'atelier, intégration logicielle, formation des opérateurs et contrôle qualité pour une dématérialisation à grande échelle.",
     bodyHtml: `<p>Un scanner de production performant ne suffit pas à réussir une dématérialisation. Sur un projet de numérisation à grande échelle, la qualité du résultat dépend de l'organisation de l'atelier, de l'intégration logicielle, de la formation des opérateurs et d'un contrôle qualité rigoureux. Ce guide, volontairement neutre, s'adresse aux responsables d'archives, aux DSI et aux directions administratives qui préparent un projet de masse. Alliance Consultants ne vend pas de scanners : nous conseillons sur la méthode et l'intégration à la GED.</p>
@@ -1741,7 +1741,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "formation-ia-entreprise-monter-equipes-en-competence",
-    title: "Formation IA en entreprise : 6 semaines pour faire monter vos équipes en compétence",
+    title: "Formation IA en entreprise : 6 semaines pour monter vos équipes",
     excerpt:
       "Programme en 6 semaines pour faire monter vos équipes en compétence sur l'IA générative, les cas d'usage et la gouvernance.",
     bodyHtml: html({
@@ -1872,7 +1872,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "programme-formation-dotnet-react-ia",
-    title: "Du backend .NET au frontend React + IA : programme de la formation Alliance",
+    title: "Programme de formation .NET, React et IA",
     excerpt:
       "Programme détaillé de la formation .NET + React + IA en 6 semaines : API REST, composants React, intégration LLM, déploiement cloud.",
     bodyHtml: html({
@@ -1960,7 +1960,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "formation-n8n-autonome-low-code-5-jours",
-    title: "Formation n8n : devenir autonome sur l'automatisation low-code en 5 jours",
+    title: "Formation n8n : devenir autonome en low-code en 5 jours",
     excerpt:
       "Programme de 5 jours pour devenir autonome sur n8n : workflows, intégrations API, gestion d'erreurs, hébergement et bonnes pratiques.",
     bodyHtml: html({
@@ -2044,7 +2044,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "sql-server-administration-production",
-    title: "Administrer SQL Server en production : sauvegarde, indexation, haute disponibilité",
+    title: "Administrer SQL Server en production : sauvegarde et indexation",
     excerpt:
       "Programme d'administration SQL Server : sauvegardes, restauration, plans de maintenance, indexation, haute disponibilité et monitoring.",
     bodyHtml: html({
@@ -2088,7 +2088,7 @@ export const POSTS: SeedPost[] = [
   // =========================================================================
   {
     slug: "formation-ged-archivage-responsables-administratifs",
-    title: "GED & Archivage : programme de formation pour responsables administratifs",
+    title: "GED & Archivage : programme pour responsables administratifs",
     excerpt:
       "Programme de formation GED & archivage destiné aux responsables administratifs : plan de classement, indexation, workflows, conformité.",
     bodyHtml: html({
@@ -2128,7 +2128,7 @@ export const POSTS: SeedPost[] = [
   },
   {
     slug: "archivage-reglementaire-normes-bonnes-pratiques",
-    title: "Archivage réglementaire : normes et bonnes pratiques pour organisations africaines",
+    title: "Archivage réglementaire : normes et bonnes pratiques",
     excerpt:
       "Tour d'horizon des normes d'archivage électronique (NF Z42-013, ISO 14641, ISO 15489) et des bonnes pratiques pour conserver des documents avec valeur probante.",
     bodyHtml: `<p>L'archivage électronique à valeur probante répond à des exigences précises, parfois incompatibles avec une simple sauvegarde de fichiers. Lorsqu'un document doit pouvoir servir de preuve des années plus tard (contrat, facture, dossier du personnel, décision administrative), il ne suffit pas de le conserver : il faut démontrer qu'il n'a pas été modifié, qu'il reste lisible et qu'on sait qui l'a déposé, quand et pourquoi. Voici un tour d'horizon des normes de référence et des bonnes pratiques à mettre en œuvre dans une organisation africaine.</p>
@@ -2399,7 +2399,7 @@ const PROJECT_REFERENCE_SEED: SeedProjectReferenceRow[] = [
   {
     companyName: "NSCT",
     projectTitle:
-      "Audit informatique et mise en place d'outils de comptabilité analytique ABC",
+      "Audit informatique et outils de comptabilité analytique ABC",
     year: "2011",
     duration: "12 mois",
     problem:

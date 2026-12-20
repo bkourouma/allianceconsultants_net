@@ -4,7 +4,8 @@ import { tagLine } from "./post-utils";
 
 /**
  * Tag chip: a mono field caption with a small product-colour tab. The colour
- * is deterministic from the tag slug. Links to /blog/tags/<slug>.
+ * is deterministic from the tag slug. The "md" filter chip links to
+ * /blog/tags/<slug>; the "sm" inline tag is a plain label (no link).
  */
 export function BlogTagBadge({
   tag,
